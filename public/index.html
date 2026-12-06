@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f5ef">
+    <title>Трекер завдань</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/tracker.js"></script>
+  </head>
+  <body>
+    <main class="tracker">
+      <header class="page-header">
+        <h1>Мої завдання</h1>
+        <p id="progress" aria-live="polite"></p>
+      </header>
+
+      <form id="task-form" class="task-form">
+        <label for="task-title" id="editor-label">Нове завдання</label>
+        <div class="editor">
+          <input id="task-title" name="title" type="text" required maxlength="100" autocomplete="off">
+          <button id="submit-task" class="primary" type="submit">Додати</button>
+          <button id="cancel-edit" type="button" hidden>Скасувати</button>
+        </div>
+      </form>
+      <p id="error" class="error" role="alert" hidden></p>
+
+      <section aria-label="Список завдань">
+        <div class="filters" role="group" aria-label="Фільтри завдань">
+          <button type="button" data-filter="all" aria-pressed="true">Усі</button>
+          <button type="button" data-filter="active" aria-pressed="false">Активні</button>
+          <button type="button" data-filter="completed" aria-pressed="false">Виконані</button>
+        </div>
+        <ul id="tasks" class="tasks" aria-label="Завдання"></ul>
+        <p id="empty" class="empty" hidden></p>
+      </section>
+    </main>
+
+    <template id="task-row">
+      <li class="task">
+        <label class="task-label">
+          <input class="task-completed" type="checkbox">
+          <span class="task-title"></span>
+        </label>
+        <div class="task-actions">
+          <button class="edit" type="button">Редагувати</button>
+          <button class="delete" type="button">Видалити</button>
+        </div>
+      </li>
+    </template>
+  </body>
+</html>
